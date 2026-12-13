@@ -1,0 +1,33 @@
+name: Ctonia Forum
+on:
+  discussion_comment:
+    types: [created]
+concurrency:
+  group: ctonia-bot
+  cancel-in-progress: false
+permissions:
+  contents: write
+  discussions: write
+jobs:
+  ctonia:
+    if: contains(github.event.comment.body, '!ctonia') && github.event.comment.user.login != 'github-actions[bot]' && !contains(github.event.comment.body, '🜃 Ctônia')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rascunho da Ctonia
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          PERGUNTA: ${{ github.event.comment.body }}
+        run: python ctonia_bot.py
+      - name: Salvar checkpoint
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add checkpoint.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "checkpoint ctonia"
+          git push || true
