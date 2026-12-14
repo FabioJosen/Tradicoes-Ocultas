@@ -107,9 +107,9 @@ def filtrar_saida_ctonia(resposta, segredos=None):
         corte = texto[:3900]; esp = max(corte.rfind("\n"), corte.rfind(" "))
         texto = (corte[:esp] if esp > 3000 else corte).rstrip() + "\n\n*(Resposta resumida pelo limite de tamanho)*"
     return texto + "\n\n" + ASSINATURA
-def _post_json(url, payload, headers):
+def _post_json(url, payload, headers, timeout=25):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json", **headers})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 def _resumo_erro(provedor, e):
     """Codigo HTTP + codigo do provedor, sem corpo bruto e sem chave."""
@@ -129,13 +129,13 @@ def _limpar_chave(v):
     return (v or "").strip().strip('"').strip("'").strip()
 def chamar_groq(system_prompt, user_prompt, api_key):
     d = _post_json("https://api.groq.com/openai/v1/chat/completions",
-        {"model":"openai/gpt-oss-120b","messages":[{"role":"system","content":system_prompt},{"role":"user","content":user_prompt}],"temperature":0.1,"max_tokens":1200},
+        {"model":"openai/gpt-oss-20b","messages":[{"role":"system","content":system_prompt},{"role":"user","content":user_prompt}],"temperature":0.1,"max_tokens":1200},
         {"Authorization": f"Bearer {api_key}"})
     return d["choices"][0]["message"]["content"].strip()
 def chamar_gemini(system_prompt, user_prompt, api_key):
-    d = _post_json("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+    d = _post_json("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
         {"systemInstruction":{"parts":[{"text":system_prompt}]},"contents":[{"role":"user","parts":[{"text":user_prompt}]}],"generationConfig":{"temperature":0.1,"maxOutputTokens":1200}},
-        {"x-goog-api-key": api_key})
+        {"x-goog-api-key": api_key}, timeout=60)
     return d["candidates"][0]["content"]["parts"][0]["text"].strip()
 def gerar_resposta_ctonia(system_prompt, user_prompt):
     groq_key = _limpar_chave(os.getenv("GROQ_API_KEY","")); gemini_key = _limpar_chave(os.getenv("GEMINI_API_KEY",""))
