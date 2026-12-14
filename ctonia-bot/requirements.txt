@@ -1,0 +1,2 @@
+# Ctônia bot usa somente biblioteca padrão do Python.
+# Arquivo presente para o build padrão do Render (pip install -r requirements.txt).
