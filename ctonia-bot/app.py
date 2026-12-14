@@ -162,6 +162,18 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return self.wfile.write(corpo)
             return self._json(403, {"erro": "verify token recusado"})
+        if u.path == "/auth/instagram/callback":
+            q = parse_qs(u.query)
+            if q.get("code"):
+                corpo = ("<meta charset=utf-8><title>Ctônia</title>"
+                         "<p>Autorização recebida. Volte ao Meta for Developers, "
+                         "etapa 2, e gere o token.</p>").encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(corpo)))
+                self.end_headers()
+                return self.wfile.write(corpo)
+            return self._json(400, {"erro": "codigo ausente"})
         return self._json(404, {"erro": "rota inexistente"})
 
     def do_POST(self):
