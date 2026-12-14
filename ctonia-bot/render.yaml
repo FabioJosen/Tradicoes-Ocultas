@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ctonia-tradicoes-ocultas
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: "python3 app.py"
+    healthCheckPath: /health
+    envVars:
+      - key: CTONIA_SEND
+        value: "0"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      # Cadastrar no painel do Render (nunca no código/chat):
+      # GEMINI_API_KEY, IG_VERIFY_TOKEN, META_APP_SECRET,
+      # IG_ACCESS_TOKEN (só quando ligar envio), INTAKE_TOKEN
