@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ctônia no GitHub Discussions — rascunho primeiro, checkpoint, sem duplicar.
 Chaves só em variáveis de ambiente/Secrets. Sem chave, não chama rede."""
-import json, os, sys, urllib.request
+import json, os, sys, urllib.error, urllib.request
 from pathlib import Path
 CHECK = Path(__file__).with_name("checkpoint.json")
 ASSINATURA = "🜃 Ctônia — Todos os direitos reservados 2026"
@@ -111,6 +111,22 @@ def _post_json(url, payload, headers):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json", **headers})
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read().decode())
+def _resumo_erro(provedor, e):
+    """Codigo HTTP + codigo do provedor, sem corpo bruto e sem chave."""
+    if isinstance(e, urllib.error.HTTPError):
+        codigo=""
+        try:
+            corpo=json.loads(e.read().decode("utf-8","ignore"))
+            erro=corpo.get("error",{}) if isinstance(corpo,dict) else {}
+            codigo=str(erro.get("code") or erro.get("status") or "")[:60]
+        except Exception:
+            pass
+        classe={400:"pedido/modelo",401:"chave recusada",403:"chave/permissao",404:"modelo/endereco",429:"cota/limite"}.get(e.code,"http")
+        print(f"[LLM] {provedor} falhou: HTTP {e.code} ({classe})" + (f" codigo={codigo}" if codigo else ""))
+    else:
+        print(f"[LLM] {provedor} falhou: {type(e).__name__}")
+def _limpar_chave(v):
+    return (v or "").strip().strip('"').strip("'").strip()
 def chamar_groq(system_prompt, user_prompt, api_key):
     d = _post_json("https://api.groq.com/openai/v1/chat/completions",
         {"model":"openai/gpt-oss-120b","messages":[{"role":"system","content":system_prompt},{"role":"user","content":user_prompt}],"temperature":0.1,"max_tokens":1200},
@@ -122,15 +138,15 @@ def chamar_gemini(system_prompt, user_prompt, api_key):
         {"x-goog-api-key": api_key})
     return d["candidates"][0]["content"]["parts"][0]["text"].strip()
 def gerar_resposta_ctonia(system_prompt, user_prompt):
-    groq_key = os.getenv("GROQ_API_KEY","").strip(); gemini_key = os.getenv("GEMINI_API_KEY","").strip()
+    groq_key = _limpar_chave(os.getenv("GROQ_API_KEY","")); gemini_key = _limpar_chave(os.getenv("GEMINI_API_KEY",""))
     if not groq_key and not gemini_key:
         return filtrar_saida_ctonia("Ainda estou em formacao e organizando meus arquivos.")
     if groq_key:
         try: return filtrar_saida_ctonia(chamar_groq(system_prompt,user_prompt,groq_key),[groq_key,gemini_key])
-        except Exception as e: print("[LLM] Groq falhou, fallback Gemini:", type(e).__name__)
+        except Exception as e: _resumo_erro("Groq", e); print("[LLM] fallback Gemini")
     if gemini_key:
         try: return filtrar_saida_ctonia(chamar_gemini(system_prompt,user_prompt,gemini_key),[groq_key,gemini_key])
-        except Exception as e: print("[LLM] Gemini falhou:", type(e).__name__)
+        except Exception as e: _resumo_erro("Gemini", e)
     return filtrar_saida_ctonia("Arquivos temporariamente inacessiveis por limite de consultas. Tente !ctonia em alguns minutos.")
 
 if __name__ == "__main__":
