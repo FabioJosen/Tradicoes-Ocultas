@@ -1,0 +1,52 @@
+title: "[Mitologia Nórdica] "
+labels: ["mitologia-nordica", "aguardando-triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Mitologia Nórdica
+        Eddas, sagas, deuses e tradições nórdicas.
+        Tópico sem fonte e tradição não entra na fila de resposta.
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte (obrigatório)
+      description: Autor e obra, passagem, museu, edição ou link verificável.
+      placeholder: "Ex.: Edda Poética, Völuspá, estrofe 1 (edição/tradução)"
+    validations:
+      required: true
+  - type: input
+    id: tradicao
+    attributes:
+      label: Tradição (obrigatório)
+      description: Tradição/cultura e período a que a fonte pertence.
+      placeholder: "Ex.: grega antiga, período clássico"
+    validations:
+      required: true
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: Pergunta ou proposta (obrigatório)
+      description: Escreva de forma direta o que quer discutir ou corrigir.
+    validations:
+      required: true
+  - type: dropdown
+    id: classificacao
+    attributes:
+      label: Classificação proposta
+      options:
+        - Histórico
+        - Misto
+        - Do Livro
+        - Não sei — peço triagem
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Conferi a fonte citada e ela sustenta o que afirmo
+          required: true
+        - label: Aceito que respostas da Ctônia nascem em rascunho e só publicam após aprovação
+          required: true
