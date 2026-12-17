@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Trocar SEU-ENDERECO-FINAL pelo endereço do GitHub Pages ao publicar. -->
+<!-- Endereço final do GitHub Pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://SEU-ENDERECO-FINAL/</loc>
+    <loc>https://fabiojosen.github.io/Tradicoes-Ocultas/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

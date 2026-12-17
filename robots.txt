@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Ao publicar, descomentar e trocar pelo endereço final:
-# Sitemap: https://SEU-ENDERECO-FINAL/sitemap.xml
+Sitemap: https://fabiojosen.github.io/Tradicoes-Ocultas/sitemap.xml
