@@ -32,6 +32,8 @@ def main():
         rascunho = filtrar_saida_ctonia("Silencio dos Arquivos: o acervo publico nao traz fonte verificada sobre isso.")
     else:
         rascunho = gerar_resposta_ctonia(SYSTEM_PROMPT, montar_prompt_usuario(pergunta, texto_jina=texto_jina) + "\n<acervo_publico>" + passagem + "</acervo_publico>")
+    # Trava rascunho-primeiro: este bot nunca publica; saida so no log p/ aprovacao de Fabio.
+    print("ESTADO: rascunho_aguardando_fabio publicado=false")
     print("=== RASCUNHO CTONIA (nao publicado) ===")
     print(rascunho)
     print("=== FIM DO RASCUNHO ===")
