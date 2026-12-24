@@ -12,9 +12,9 @@ def check(nome, cond):
     if not cond:
         falhas.append(nome)
 
-# Silêncio sem fonte, assinatura exata, zero modelo
+# Sem fonte, assinatura exata, zero modelo
 r = app.gerar_resposta("qual o segredo do universo?")
-check("silencio sem fonte", "Silêncio dos Arquivos" in r and r.endswith(app.ASSINATURA))
+check("sem fonte", "Não encontrei fonte confiável para responder." in r and r.endswith(app.ASSINATURA))
 
 # Com fonte e sem chave: devolve a passagem do acervo, sem inventar
 r = app.gerar_resposta("Quem fez as imagens de Hécate Epipyrgidia?")

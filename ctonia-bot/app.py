@@ -3,7 +3,7 @@
 
 Stdlib only: roda no Render free sem build pesado.
 Travas de Fábio preservadas:
-- Só recorte público; sem fonte no acervo = Silêncio dos Arquivos, sem chamar modelo.
+- Só recorte público; sem fonte no acervo = "Não encontrei fonte confiável para responder.", sem chamar modelo.
 - Rascunho primeiro: nada é enviado ao Instagram salvo CTONIA_SEND=1 + token.
 - Segredos só em variáveis de ambiente do painel; nunca em código/chat.
 - Anti-loop (echo/assinatura própria), dedup por message id.
@@ -75,11 +75,11 @@ def chamar_gemini(pergunta, passagem):
 
 
 def gerar_resposta(pergunta):
-    """Silêncio sem fonte (zero cota); com fonte, Gemini; sem chave, a própria passagem."""
+    """Sem fonte (zero cota); com fonte, Gemini; sem chave, a própria passagem."""
     passagem = buscar_acervo(pergunta)
     if not passagem:
         return filtrar_saida(
-            "Silêncio dos Arquivos: o acervo público não traz fonte verificada sobre isso.")
+            "Não encontrei fonte confiável para responder.")
     try:
         texto = chamar_gemini(pergunta, passagem)
     except Exception as e:  # código sem corpo bruto, sem chave

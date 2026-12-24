@@ -9,7 +9,7 @@ caixa de pedidos, cérebro Gemini (cota de outra empresa), zero cota do chat.
 - `POST /webhook/instagram`: valida assinatura `X-Hub-Signature-256` quando
   `META_APP_SECRET` está no painel; ignora echo e a própria assinatura
   (anti-loop); dedup por message id.
-- Sem fonte no acervo público → Silêncio dos Arquivos, **sem chamar modelo**.
+- Sem fonte no acervo público → “Não encontrei fonte confiável para responder.”, **sem chamar modelo**.
   Com fonte → Gemini responde só da passagem; sem chave, devolve a passagem.
 - **Rascunho primeiro**: resposta só sai para o Instagram com `CTONIA_SEND=1`
   + `IG_ACCESS_TOKEN` no painel. Padrão desligado.

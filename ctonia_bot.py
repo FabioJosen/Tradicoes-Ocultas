@@ -29,7 +29,7 @@ def main():
             texto_jina = "[leitura do link falhou: " + type(e).__name__ + "]"
     passagem = buscar_acervo(pergunta)
     if not passagem:
-        rascunho = filtrar_saida_ctonia("Silencio dos Arquivos: o acervo publico nao traz fonte verificada sobre isso.")
+        rascunho = filtrar_saida_ctonia("Não encontrei fonte confiável para responder.")
     else:
         rascunho = gerar_resposta_ctonia(SYSTEM_PROMPT, montar_prompt_usuario(pergunta, texto_jina=texto_jina) + "\n<acervo_publico>" + passagem + "</acervo_publico>")
     # Trava rascunho-primeiro: este bot nunca publica; saida so no log p/ aprovacao de Fabio.
