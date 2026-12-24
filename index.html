@@ -134,6 +134,8 @@
     transition:color .15s ease, border-color .15s ease, background .15s ease;
   }
   .tab:hover{ color:var(--gold-bright); border-color:var(--gold); }
+  .tab-forum{ text-decoration:none; display:inline-flex; align-items:center; justify-content:center; color:var(--gold); }
+  .tab-forum:hover{ border-color:var(--gold); color:var(--gold-bright); }
   .tab[aria-selected="true"]{
     color:#14100b; background:var(--gold); border-color:var(--gold);
   }
@@ -711,6 +713,7 @@
       <button class="tab" role="tab" id="tab-quem" aria-controls="panel-quem" aria-selected="false" tabindex="-1" type="button">Quem Somos</button>
       <button class="tab" role="tab" id="tab-redes" aria-controls="panel-redes" aria-selected="false" tabindex="-1" type="button">Redes</button>
       <button class="tab" role="tab" id="tab-equipe" aria-controls="panel-equipe" aria-selected="false" tabindex="-1" type="button">Equipe</button>
+      <a class="tab tab-forum" href="https://github.com/FabioJosen/Tradicoes-Ocultas/discussions" target="_blank" rel="noopener">Fórum</a>
     </div>
   </div>
 
