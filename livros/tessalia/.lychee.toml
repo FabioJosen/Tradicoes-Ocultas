@@ -1,0 +1,5 @@
+# Lychee: só links públicos; manuscrito privado fora da varredura.
+exclude_path = ["livros/tessalia/manuscript/privado"]
+max_retries = 2
+timeout = 20
+accept = [200, 206, 429]

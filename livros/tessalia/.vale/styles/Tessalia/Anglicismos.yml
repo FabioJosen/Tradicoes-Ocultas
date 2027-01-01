@@ -1,0 +1,9 @@
+extends: existence
+message: "Anglicismo evitável: '%s'. Preferir o termo em português."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'storytelling'
+  - 'worldbuilding'
+  - 'lore dump'
+  - 'plot twist'

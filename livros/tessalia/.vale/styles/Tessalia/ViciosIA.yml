@@ -1,0 +1,18 @@
+extends: existence
+message: "Vício de linguagem de IA: '%s'. Reescrever com voz própria."
+level: warning
+ignorecase: true
+tokens:
+  - 'é importante ressaltar'
+  - 'vale destacar'
+  - 'em suma'
+  - 'em última análise'
+  - 'mergulhe'
+  - 'desvende'
+  - 'jornada fascinante'
+  - 'tapeçaria'
+  - 'no mundo de hoje'
+  - 'testemunho de'
+  - 'não apenas .{0,40} mas também'
+  - 'em um mundo onde'
+  - 'revolucionário'
