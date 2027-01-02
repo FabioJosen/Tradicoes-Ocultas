@@ -22,6 +22,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           COMMENT_ID: ${{ github.event.comment.id }}
+                    DISCUSSION_ID: ${{ github.event.discussion.node_id }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PERGUNTA: ${{ github.event.comment.body }}
         run: python ctonia_bot.py
       - name: Salvar checkpoint
