@@ -16,6 +16,9 @@ própria da editora, apenas como banco de produção; nenhum texto da obra
 é publicado aqui. A redação final dessa exceção depende de veredito de
 Fábio no PR que introduz esta estrutura.
 
+
+Portal da editora: [Tradições Ocultas](https://fabiojosen.github.io/Tradicoes-Ocultas/)
+
 ## Estrutura
 
 ```text
