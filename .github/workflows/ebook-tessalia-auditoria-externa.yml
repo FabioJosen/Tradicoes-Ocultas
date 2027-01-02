@@ -1,0 +1,30 @@
+name: E-book Tessália — auditoria externa (rascunho)
+# Gemini/Google AI Studio só sobre arquivos públicos (allowlist no script).
+# Saída apenas como artefato. Sem commit, comentário ou publicação.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacao:
+        description: "Digite RASCUNHO para confirmar auditoria só de arquivos públicos"
+        required: true
+permissions:
+  contents: read
+jobs:
+  auditoria-externa:
+    if: inputs.confirmacao == 'RASCUNHO'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Auditar com Gemini (allowlist pública)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 livros/tessalia/scripts/auditoria_gemini.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tessalia-veredito-externo-${{ github.sha }}
+          path: livros/tessalia/dist/veredito-externo.md
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,27 @@
+name: E-book — veredito
+description: Item de decisão do e-book Tessália (EM ANÁLISE até veredito de Fábio)
+title: "[Tessália] "
+labels: ["ebook", "em-analise"]
+body:
+  - type: textarea
+    id: item
+    attributes:
+      label: Item para veredito
+      description: O que precisa ser decidido, sem colar manuscrito ou lore privado.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [Capítulo, Capa/imagem, Metadados, Distribuição, Portal, Outro]
+    validations:
+      required: true
+  - type: checkboxes
+    id: travas
+    attributes:
+      label: Travas conferidas
+      options:
+        - label: Sem manuscrito/lore privado neste item
+          required: true
+        - label: Auditoria de cânone/cronologia feita

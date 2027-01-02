@@ -1,0 +1,8 @@
+# Manuscrito real e saídas nunca entram no repo público
+manuscript/privado/*
+!manuscript/privado/.gitkeep
+dist/
+*.epub
+*.pdf
+*.mobi
+__pycache__/

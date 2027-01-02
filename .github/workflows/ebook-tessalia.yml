@@ -1,0 +1,71 @@
+name: E-book Tessália — build e auditoria
+# Build de veredito: EPUB3/PDF + linters como artefato temporário.
+# Nunca publica Release, página nem e-book. Manuscrito privado fora do repo.
+on:
+  pull_request:
+    paths: ["livros/tessalia/**", ".github/workflows/ebook-tessalia.yml"]
+  push:
+    paths: ["livros/tessalia/**", ".github/workflows/ebook-tessalia.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ebook-tessalia-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trava anti-vazamento (privado/epub/pdf rastreados)
+        run: |
+          vazados=$(git ls-files livros/tessalia/manuscript/privado | grep -v .gitkeep || true)
+          binarios=$(git ls-files 'livros/tessalia/**/*.epub' 'livros/tessalia/**/*.pdf' || true)
+          if [ -n "$vazados$binarios" ]; then echo "VAZAMENTO: $vazados $binarios"; exit 1; fi
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: markdownlint
+        run: npx --yes markdownlint-cli2@0.17.2 --config livros/tessalia/.markdownlint-cli2.yaml "livros/tessalia/**/*.md"
+      - name: Vale anti-vício de IA
+        run: docker run --rm -v "$PWD:/work" -w /work jdkato/vale:latest --config=livros/tessalia/.vale.ini livros/tessalia/README.md livros/tessalia/manuscript/capitulos livros/tessalia/docs
+      - name: Auditoria estrutural
+        run: python3 livros/tessalia/scripts/audit_local.py
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config livros/tessalia/.lychee.toml --no-progress "livros/tessalia/**/*.md"
+          fail: true
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Instalar Pandoc e WeasyPrint
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc libpango-1.0-0 libpangoft2-1.0-0
+          pip install --quiet weasyprint language-tool-python
+      - name: Build EPUB3 + PDF (rascunho)
+        run: bash livros/tessalia/scripts/build.sh
+      - name: EPUBCheck
+        run: |
+          curl -fsSL -o /tmp/epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.2.1/epubcheck-5.2.1.zip
+          unzip -q /tmp/epubcheck.zip -d /tmp
+          java -jar /tmp/epubcheck-5.2.1/epubcheck.jar livros/tessalia/dist/tessalia-rascunho.epub
+      - name: LanguageTool (relatório, não bloqueia)
+        continue-on-error: true
+        run: python3 livros/tessalia/scripts/languagetool_check.py
+      - name: Artefato de veredito (temporário, não é publicação)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tessalia-veredito-${{ github.sha }}
+          path: |
+            livros/tessalia/dist/tessalia-rascunho.epub
+            livros/tessalia/dist/tessalia-rascunho.pdf
+            livros/tessalia/dist/languagetool.md
+          if-no-files-found: warn
+          retention-days: 14

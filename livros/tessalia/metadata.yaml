@@ -1,0 +1,15 @@
+---
+# Metadados Pandoc/EPUB3 — rascunho, aguardando veredito de Fábio.
+title: "Tessália"
+subtitle: "Subtítulo em análise — não publicar"
+author: "Editora e Produtora Tradições Ocultas"
+publisher: "Editora e Produtora Tradições Ocultas"
+lang: "pt-BR"
+rights: "© Editora e Produtora Tradições Ocultas. Todos os direitos reservados."
+description: "Descrição comercial em análise — não publicar."
+# Identificador provisório: substituir por ISBN/UUID definitivo antes de publicar.
+identifier: "urn:uuid:00000000-0000-0000-0000-000000000000"
+# cover-image: "assets/capa-aprovada.jpg"  # só após aprovação em zoom
+toc: true
+toc-depth: 2
+...
