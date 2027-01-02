@@ -21,7 +21,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 livros/tessalia/scripts/auditoria_gemini.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: tessalia-veredito-externo-${{ github.sha }}
